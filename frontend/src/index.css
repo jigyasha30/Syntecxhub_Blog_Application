@@ -1,0 +1,252 @@
+:root {
+  /* =========================================
+     COLORS
+  ========================================= */
+
+  --bg: #f7f3ed;
+
+  --surface: #ffffff;
+
+  --surface-soft: #fbfaf8;
+
+  --text: #292722;
+
+  --text-light: #77736c;
+
+  --text-muted: #99938a;
+
+  --sage: #5f7868;
+
+  --sage-dark: #536d5d;
+
+  --sage-light: #dfe9e2;
+
+  --sage-soft: #eef4ef;
+
+  --border: #e1dbd1;
+
+  --border-light: #eeeae4;
+
+  --danger: #a5685e;
+
+  --danger-soft: #fcf5f3;
+
+  /* =========================================
+     SHADOW
+  ========================================= */
+
+  --shadow:
+    0 10px 35px rgba(55, 60, 53, 0.06);
+
+  --shadow-small:
+    0 4px 15px rgba(55, 60, 53, 0.05);
+
+  /* =========================================
+     FONT
+  ========================================= */
+
+  --font:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  font-family: var(--font);
+
+  font-synthesis: none;
+
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   HTML
+========================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* =========================================
+   BODY
+========================================= */
+
+body {
+  margin: 0;
+
+  min-width: 320px;
+
+  min-height: 100vh;
+
+  background: var(--bg);
+
+  color: var(--text);
+
+  font-family: var(--font);
+}
+
+
+/* =========================================
+   ROOT
+========================================= */
+
+#root {
+  width: 100%;
+
+  min-height: 100vh;
+
+  margin: 0;
+}
+
+
+/* =========================================
+   HEADINGS
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+
+  font-family: var(--font);
+
+  color: var(--text);
+}
+
+
+/* =========================================
+   PARAGRAPHS
+========================================= */
+
+p {
+  margin-top: 0;
+}
+
+
+/* =========================================
+   LINKS
+========================================= */
+
+a {
+  color: inherit;
+
+  text-decoration: none;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button {
+  font-family: inherit;
+
+  cursor: pointer;
+}
+
+
+/* =========================================
+   INPUTS
+========================================= */
+
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+
+/* =========================================
+   IMAGES
+========================================= */
+
+img {
+  max-width: 100%;
+
+  display: block;
+}
+
+
+/* =========================================
+   TEXT SELECTION
+========================================= */
+
+::selection {
+  background: var(--sage-light);
+
+  color: var(--sage-dark);
+}
+
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1ede7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b8c7bc;
+
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #91a697;
+}
+
+
+/* =========================================
+   TOASTIFY
+========================================= */
+
+.Toastify__toast {
+  font-family: var(--font) !important;
+
+  border-radius: 10px !important;
+
+  font-size: 13px !important;
+}
+
+.Toastify__toast--success {
+  border-left: 4px solid var(--sage);
+}
+
+.Toastify__toast--error {
+  border-left: 4px solid var(--danger);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  body {
+    min-width: 320px;
+  }
+}

@@ -1,0 +1,64 @@
+/* =========================================
+   APP ROOT
+========================================= */
+
+#root {
+  min-height: 100vh;
+
+  width: 100%;
+}
+
+
+/* =========================================
+   TOAST NOTIFICATIONS
+========================================= */
+
+.Toastify__toast {
+  border-radius: 10px !important;
+
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif !important;
+
+  font-size: 13px !important;
+}
+
+
+/* =========================================
+   SUCCESS TOAST
+========================================= */
+
+.Toastify__toast--success {
+  border-left: 4px solid #5f7868;
+}
+
+
+/* =========================================
+   ERROR TOAST
+========================================= */
+
+.Toastify__toast--error {
+  border-left: 4px solid #a5685e;
+}
+
+
+/* =========================================
+   INFO TOAST
+========================================= */
+
+.Toastify__toast--info {
+  border-left: 4px solid #78917f;
+}
+
+
+/* =========================================
+   WARNING TOAST
+========================================= */
+
+.Toastify__toast--warning {
+  border-left: 4px solid #b08b5b;
+}
