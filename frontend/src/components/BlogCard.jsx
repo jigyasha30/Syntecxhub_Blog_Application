@@ -17,23 +17,37 @@ function BlogCard({ blog, onDelete }) {
     localStorage.getItem("user") || "null"
   );
 
+  // =========================================
+  // CURRENT USER ID
+  // =========================================
+
   const currentUserId =
     loggedInUser?._id ||
-    loggedInUser?.id;
+    loggedInUser?.id ||
+    loggedInUser?.userId;
+
+  // =========================================
+  // BLOG AUTHOR ID
+  // =========================================
 
   const blogAuthorId =
     blog.author?._id ||
     blog.author?.id ||
+    blog.author?.userId ||
     blog.user?._id ||
     blog.user?.id ||
+    blog.user?.userId ||
     blog.userId;
 
+  // =========================================
+  // OWNER CHECK
+  // =========================================
+
   const isOwner =
-    token &&
-    currentUserId &&
-    blogAuthorId &&
-    String(currentUserId) ===
-      String(blogAuthorId);
+    Boolean(token) &&
+    Boolean(currentUserId) &&
+    Boolean(blogAuthorId) &&
+    String(currentUserId) === String(blogAuthorId);
 
   // =========================================
   // DELETE BLOG
@@ -49,24 +63,15 @@ function BlogCard({ blog, onDelete }) {
     }
 
     try {
-      await deleteBlog(
-        blog._id || blog.id
-      );
+      await deleteBlog(blog._id || blog.id);
 
-      toast.success(
-        "Blog deleted successfully!"
-      );
+      toast.success("Blog deleted successfully!");
 
       if (onDelete) {
-        onDelete(
-          blog._id || blog.id
-        );
+        onDelete(blog._id || blog.id);
       }
     } catch (error) {
-      console.error(
-        "Delete Blog Error:",
-        error
-      );
+      console.error("Delete Blog Error:", error);
 
       toast.error(
         error.response?.data?.message ||
@@ -88,9 +93,7 @@ function BlogCard({ blog, onDelete }) {
       return "Recently";
     }
 
-    return new Date(
-      date
-    ).toLocaleDateString(
+    return new Date(date).toLocaleDateString(
       "en-GB",
       {
         day: "2-digit",
@@ -129,12 +132,10 @@ function BlogCard({ blog, onDelete }) {
 
         <div className="blog-date">
           <FaCalendarAlt />
-
           {getDate()}
         </div>
 
       </div>
-
 
       {/* =====================================
           CONTENT
@@ -150,15 +151,10 @@ function BlogCard({ blog, onDelete }) {
           {blog.content}
         </p>
 
-
-        {/* =====================================
-            READ MORE
-        ====================================== */}
+        {/* READ MORE */}
 
         <Link
-          to={`/blog/${
-            blog._id || blog.id
-          }`}
+          to={`/blog/${blog._id || blog.id}`}
           className="read-more-btn"
           style={{
             color: "#5f7868",
@@ -169,16 +165,13 @@ function BlogCard({ blog, onDelete }) {
 
       </div>
 
-
       {/* =====================================
           FOOTER
       ====================================== */}
 
       <div className="blog-card-footer">
 
-        {/* ===================================
-            AUTHOR
-        ==================================== */}
+        {/* AUTHOR */}
 
         <div className="blog-author">
 
@@ -202,10 +195,7 @@ function BlogCard({ blog, onDelete }) {
 
         </div>
 
-
-        {/* ===================================
-            ACTIONS
-        ==================================== */}
+        {/* ACTIONS */}
 
         {isOwner && (
           <div className="blog-actions">
@@ -213,16 +203,12 @@ function BlogCard({ blog, onDelete }) {
             {/* EDIT */}
 
             <Link
-              to={`/edit-blog/${
-                blog._id || blog.id
-              }`}
+              to={`/edit-blog/${blog._id || blog.id}`}
               className="edit-blog-btn"
             >
               <FaEdit />
-
               Edit
             </Link>
-
 
             {/* DELETE */}
 
@@ -232,7 +218,6 @@ function BlogCard({ blog, onDelete }) {
               onClick={handleDelete}
             >
               <FaTrash />
-
               Delete
             </button>
 
